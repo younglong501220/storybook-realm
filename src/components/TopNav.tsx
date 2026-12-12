@@ -43,7 +43,7 @@ export const TopNav: React.FC<TopNavProps> = ({
           className="text-lg md:text-xl font-serif tracking-wide text-[#e8c67a] hover:text-[#f8df9e] transition-colors flex items-center gap-2 text-left"
         >
           <span className="text-xl">✨</span>
-          <span className="font-semibold font-['Cinzel',serif]">二之國：白色聖灰的女王</span>
+          <span className="font-semibold font-['Cinzel',serif]">繪本國奇譚：冰霜女王與回春花</span>
         </button>
 
         {/* Zone 2: 4-5 clean text navigation links */}
@@ -123,7 +123,7 @@ export const TopNav: React.FC<TopNavProps> = ({
             }}
             className="pb-1 transition-colors text-[#99e2b4] hover:text-[#c7f9cc] flex items-center gap-1.5"
           >
-            <span>心靈之瓶</span>
+            <span>色彩瓶</span>
             <span className="text-xs text-[#a3b18a] tabular-nums">({heartPiecesCount}片)</span>
           </button>
         </nav>
@@ -133,7 +133,7 @@ export const TopNav: React.FC<TopNavProps> = ({
           {/* Audio Controls */}
           <button
             onClick={handleToggleBgm}
-            title={bgmActive ? '關閉吉卜力風背景弦樂' : '開啟吉卜力風背景弦樂'}
+            title={bgmActive ? '關閉背景弦樂' : '開啟背景弦樂'}
             className={`p-2 rounded border text-xs transition-colors flex items-center gap-1.5 ${
               bgmActive
                 ? 'border-[#c8963e] bg-[#c8963e]/20 text-[#f5d996]'
@@ -210,7 +210,7 @@ export const TopNav: React.FC<TopNavProps> = ({
           }}
           className="text-[#99e2b4]"
         >
-          心靈之瓶
+          色彩瓶
         </button>
       </div>
     </header>

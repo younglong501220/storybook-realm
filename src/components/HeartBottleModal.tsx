@@ -32,10 +32,10 @@ export const HeartBottleModal: React.FC<HeartBottleModalProps> = ({
             </div>
             <div>
               <h2 className="text-xl font-serif font-bold text-[#f8df9e] flex items-center gap-2">
-                心靈之瓶 (Heart Bottle)
+                色彩瓶 (Heart Bottle)
               </h2>
               <p className="text-xs text-[#9bb0c1]">
-                採集世間溢出之光，治癒被暗黑魔導士奪走心靈的無辜生靈
+                採集世間溢出之光，治癒被冰霜女王奪走心靈的無辜生靈
               </p>
             </div>
           </div>
@@ -131,7 +131,7 @@ export const HeartBottleModal: React.FC<HeartBottleModalProps> = ({
         <div className="flex items-center justify-between pt-3 border-t border-[#2f3d4b]">
           <div className="text-xs text-[#8ca1b3] flex items-center gap-1.5">
             <Heart className="w-3.5 h-3.5 text-[#ef4444]" />
-            <span>心靈的連繫是二之國最強大的魔法</span>
+            <span>心中的色彩是繪本國最強大的魔法</span>
           </div>
           <button
             onClick={() => {
@@ -140,7 +140,7 @@ export const HeartBottleModal: React.FC<HeartBottleModalProps> = ({
             }}
             className="px-4 py-1.5 text-xs font-medium text-white bg-[#d49c3d] hover:bg-[#b9842c] rounded-md transition-colors"
           >
-            關閉心靈之瓶
+            關閉色彩瓶
           </button>
         </div>
       </div>

@@ -3,10 +3,10 @@ import { ASSETS } from '../assets';
 
 export const INITIAL_FAMILIARS: Familiar[] = [
   {
-    id: 'mitey',
-    name: '小咪俠',
+    id: 'buckle',
+    name: '小盾兵',
     title: '勇者幼戰士',
-    species: '戰士系幻獸 (Mitey)',
+    species: '戰士系幻獸 (Buckle)',
     element: 'physical',
     level: 3,
     hp: 75,
@@ -15,14 +15,14 @@ export const INITIAL_FAMILIARS: Familiar[] = [
     def: 14,
     matk: 8,
     mdef: 9,
-    image: ASSETS.familiarMitey,
+    image: ASSETS.familiarBuckle,
     favoriteFood: '香濃巧克力',
     affinity: 35,
     description: '身穿小巧板金甲、手持迷你劍盾的熱血戰士。揮舞長劍勇猛無比，是新手魔法師最信任的第一使魔！',
     skills: [
       {
         id: 'slash',
-        name: '裂空斬 (Cutloose)',
+        name: '迴旋盾斬',
         type: 'attack',
         costMp: 0,
         power: 16,
@@ -30,7 +30,7 @@ export const INITIAL_FAMILIARS: Familiar[] = [
       },
       {
         id: 'warcry',
-        name: '戰士吶喊 (War Cry)',
+        name: '鼓舞大喊',
         type: 'buff',
         costMp: 8,
         power: 0,
@@ -51,7 +51,7 @@ export const INITIAL_FAMILIARS: Familiar[] = [
     def: 10,
     matk: 16,
     mdef: 12,
-    image: ASSETS.familiarMitey,
+    image: ASSETS.familiarBuckle,
     favoriteFood: '甜心布丁',
     affinity: 20,
     description: '在樹冠上輕靈跳躍的小精靈猴，動作敏捷且具備草木魔力，能引發林木旋風。',
@@ -79,7 +79,7 @@ export const INITIAL_FAMILIARS: Familiar[] = [
     def: 11,
     matk: 22,
     mdef: 18,
-    image: ASSETS.familiarMitey,
+    image: ASSETS.familiarBuckle,
     favoriteFood: '彩虹水果塔',
     affinity: 50,
     description: '頭頂盛開著小睡蓮的溫柔妖精，能引導甘霖滋潤傷口並緩解疲勞。',
@@ -99,7 +99,7 @@ export const INITIAL_FAMILIARS: Familiar[] = [
 export const INITIAL_SPELLS: MagicSpell[] = [
   {
     id: 'fireball',
-    name: '火球術 (Fireball)',
+    name: '火球術',
     japanese: 'ファイアボール',
     costMp: 12,
     element: 'fire',
@@ -108,7 +108,7 @@ export const INITIAL_SPELLS: MagicSpell[] = [
   },
   {
     id: 'frostbite',
-    name: '冰霜術 (Frostbite)',
+    name: '冰霜術',
     japanese: 'フロスト',
     costMp: 14,
     element: 'water',
@@ -117,20 +117,20 @@ export const INITIAL_SPELLS: MagicSpell[] = [
   },
   {
     id: 'healing_touch',
-    name: '治癒之光 (Healing Touch)',
+    name: '治癒之光',
     japanese: 'ヒールタッチ',
     costMp: 10,
     element: 'heal',
-    description: '以心靈純潔的魔力喚起溫暖的金光，立即恢復奧利佛或使魔 35 點體力。',
+    description: '以心靈純潔的魔力喚起溫暖的金光，立即恢復諾亞或使魔 35 點體力。',
     runeName: '生命之印'
   },
   {
     id: 'pulse',
-    name: '星辰脈衝 (Pulse)',
+    name: '星辰脈衝',
     japanese: 'パルス',
     costMp: 22,
     element: 'light',
-    description: '奧利佛高舉魔杖，召喚星穹光束轟擊戰場，造成強大的全場光屬性衝擊波！',
+    description: '諾亞高舉魔杖，召喚星穹光束轟擊戰場，造成強大的全場光屬性衝擊波！',
     runeName: '星穹之印'
   }
 ];
@@ -138,42 +138,42 @@ export const INITIAL_SPELLS: MagicSpell[] = [
 export const INITIAL_HEARTS: Record<string, HeartPiece> = {
   kindness: {
     id: 'kindness',
-    name: '善良的心靈碎片',
+    name: '善良的色彩光點',
     english: 'Kindness',
     color: '#22c55e',
     glowColor: 'rgba(34, 197, 94, 0.4)',
     count: 1,
     description: '散發著柔和翡翠綠光的結晶。能安撫因失去善良而狂暴嗜血的心靈殘缺者。',
-    source: '奧利佛在微風鎮對母親的思念與心靈之瓶的共鳴。'
+    source: '諾亞在閣樓對外婆的思念與色彩瓶的共鳴。'
   },
   courage: {
     id: 'courage',
-    name: '勇氣的心靈碎片',
+    name: '勇氣的色彩光點',
     english: 'Courage',
     color: '#f59e0b',
     glowColor: 'rgba(245, 158, 11, 0.4)',
     count: 1,
     description: '如晨曦初升般的明亮琥珀光球。能驅散恐懼，讓膽怯退縮之人重新挺起胸膛。',
-    source: '跨入次元光門時，奧利佛下定決心拯救母親的堅毅勇氣。'
+    source: '跨入繪本之門時，諾亞下定決心救回外婆的堅毅勇氣。'
   },
   enthusiasm: {
     id: 'enthusiasm',
-    name: '熱情的心靈碎片',
+    name: '熱情的色彩光點',
     english: 'Enthusiasm',
     color: '#ef4444',
     glowColor: 'rgba(239, 68, 68, 0.4)',
     count: 1,
     description: '如同烈火跳動的玫瑰赤紅碎片。能喚醒沉睡怠惰的靈魂，重新點燃追求夢想的熱血。',
-    source: '叮咚戴爾城揮汗鍛造神劍的貓人熱血鐵匠大叔。'
+    source: '鈴蘭城揮汗鍛造神劍的兔耳熱血鐵匠大叔。'
   },
   belief: {
     id: 'belief',
-    name: '信念的心靈碎片',
+    name: '信念的色彩光點',
     english: 'Belief',
     color: '#38bdf8',
     glowColor: 'rgba(56, 189, 248, 0.4)',
     count: 0,
-    description: '宛如澄澈夜空的璀璨天青石結晶。能破除暗黑魔導士的虛妄幻象，堅定追尋奇蹟的信仰。',
+    description: '宛如澄澈夜空的璀璨天青石結晶。能破除冰霜女王的虛妄幻象，堅定追尋奇蹟的信仰。',
     source: '探索古代賢者神殿獲得。'
   }
 };

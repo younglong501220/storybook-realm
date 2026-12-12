@@ -20,8 +20,8 @@ export default function App() {
   const [activeBattleBossId, setActiveBattleBossId] = useState<string>('forest_guardian');
 
   const [playerStats, setPlayerStats] = useState<PlayerStats>({
-    name: '奧利佛',
-    title: '純潔之子',
+    name: '諾亞',
+    title: '見習魔法師',
     level: 1,
     hp: 60,
     maxHp: 60,
@@ -30,7 +30,7 @@ export default function App() {
     exp: 0,
     nextExp: 100,
     wand: '老舊的魔杖',
-    equippedFamiliarId: 'mitey',
+    equippedFamiliarId: 'buckle',
   });
 
   const [heartPieces, setHeartPieces] = useState<Record<string, HeartPiece>>(INITIAL_HEARTS);
@@ -82,8 +82,8 @@ export default function App() {
 
   const handleResetGame = () => {
     setPlayerStats({
-      name: '奧利佛',
-      title: '純潔之子',
+      name: '諾亞',
+      title: '見習魔法師',
       level: 1,
       hp: 60,
       maxHp: 60,
@@ -92,7 +92,7 @@ export default function App() {
       exp: 0,
       nextExp: 100,
       wand: '老舊的魔杖',
-      equippedFamiliarId: 'mitey',
+      equippedFamiliarId: 'buckle',
     });
     setHeartPieces(INITIAL_HEARTS);
     setCurrentTab('story');
@@ -153,17 +153,17 @@ export default function App() {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="font-serif font-semibold text-[#c8963e]">
-              二之國：白色聖灰的女王
+              繪本國奇譚：冰霜女王與回春花
             </span>
             <span aria-hidden="true">·</span>
-            <span>LEVEL-5 & STUDIO GHIBLI 經典奇幻致敬</span>
+            <span>原創手繪風奇幻冒險</span>
           </div>
           <div className="flex items-center gap-4 text-[11px] text-[#637788]">
-            <span>純潔之子奧利佛</span>
+            <span>見習魔法師諾亞</span>
             <span aria-hidden="true">·</span>
-            <span>大妖精小滴</span>
+            <span>守時精靈滴答</span>
             <span aria-hidden="true">·</span>
-            <span>心靈之瓶與使魔共鳴</span>
+            <span>色彩瓶與使魔共鳴</span>
           </div>
         </div>
       </footer>

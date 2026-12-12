@@ -43,7 +43,7 @@ export const BattleMode: React.FC<BattleModeProps> = ({
 
   // Battle State
   const [enemyHp, setEnemyHp] = useState<number>(enemyData.hp);
-  const [currentUnit, setCurrentUnit] = useState<'oliver' | 'familiar'>('familiar');
+  const [currentUnit, setCurrentUnit] = useState<'noah' | 'familiar'>('familiar');
   const [activeFamiliar, setActiveFamiliar] = useState<Familiar>(INITIAL_FAMILIARS[0]);
   const [isGuarding, setIsGuarding] = useState<boolean>(false);
   const [enemyTelegraph, setEnemyTelegraph] = useState<string | null>(null);
@@ -58,12 +58,12 @@ export const BattleMode: React.FC<BattleModeProps> = ({
     {
       id: '1',
       sender: 'system',
-      message: `🌲 進入了二之國深幽秘境！${enemyData.name} 狂暴地咆哮著擋住了去路！`,
+      message: `🌲 進入了繪本國深幽秘境！${enemyData.name} 狂暴地咆哮著擋住了去路！`,
     },
     {
       id: '2',
       sender: 'drippy',
-      message: '小滴：「小子！指揮使魔小咪俠迎戰，別忘了用你的魔杖火球和防禦！」',
+      message: '滴答：「小子！指揮使魔小盾兵迎戰，別忘了用你的魔杖火球和防禦！」',
     },
   ]);
 
@@ -100,7 +100,7 @@ export const BattleMode: React.FC<BattleModeProps> = ({
       {
         id: String(Date.now() + 1),
         sender: 'drippy',
-        message: `小滴：「當牠 HP 降至 ${boss.mendThreshold} 以下時，立刻給予【${heartPieces[boss.requiredHeart]?.name || '心靈碎片'}】！」`,
+        message: `滴答：「當牠 HP 降至 ${boss.mendThreshold} 以下時，立刻給予【${heartPieces[boss.requiredHeart]?.name || '色彩光點'}】！」`,
       },
     ]);
   };
@@ -141,14 +141,14 @@ export const BattleMode: React.FC<BattleModeProps> = ({
     if (orb.type === 'hp') {
       const heal = 25;
       onUpdatePlayerStats({ hp: Math.min(playerStats.maxHp, playerStats.hp + heal) });
-      addLog('system', `💚 奧利佛拾取了【生命綠色光珠】，恢復了 ${heal} 點 HP！`, 'glint');
+      addLog('system', `💚 諾亞拾取了【生命綠色光珠】，恢復了 ${heal} 點 HP！`, 'glint');
     } else if (orb.type === 'mp') {
       const restore = 20;
       onUpdatePlayerStats({ mp: Math.min(playerStats.maxMp, playerStats.mp + restore) });
-      addLog('system', `💙 奧利佛拾取了【魔力湛藍光珠】，恢復了 ${restore} 點 MP！`, 'glint');
+      addLog('system', `💙 諾亞拾取了【魔力湛藍光珠】，恢復了 ${restore} 點 MP！`, 'glint');
     } else if (orb.type === 'gold') {
       setHasMiracleGlint(true);
-      addLog('drippy', '🌟 小滴：「哇啊啊！是傳說中的【金色奇蹟光珠】！快使用奇蹟極限技！」', 'glint');
+      addLog('drippy', '🌟 滴答：「哇啊啊！是傳說中的【金色奇蹟光珠】！快使用奇蹟極限技！」', 'glint');
     }
     setGleams((prev) => prev.filter((g) => g.id !== orb.id));
   };
@@ -179,7 +179,7 @@ export const BattleMode: React.FC<BattleModeProps> = ({
         finalDamage = Math.max(3, Math.floor(rawDamage * 0.35));
         addLog(
           'player',
-          `🛡️ 完美格擋！${currentUnit === 'familiar' ? activeFamiliar.name : '奧利佛'} 成功架盾抵禦了衝擊，僅受到 ${finalDamage} 點減免傷害！`,
+          `🛡️ 完美格擋！${currentUnit === 'familiar' ? activeFamiliar.name : '諾亞'} 成功架盾抵禦了衝擊，僅受到 ${finalDamage} 點減免傷害！`,
           'damage'
         );
       } else {
@@ -200,7 +200,7 @@ export const BattleMode: React.FC<BattleModeProps> = ({
         setBattleOver('defeat');
         addLog(
           'drippy',
-          '💀 小滴：「小子！！奧利佛倒下了……小滴帶著你趕緊撤回微風鎮安全處！」',
+          '💀 滴答：「小子！！諾亞倒下了……滴答帶著你趕緊撤回閣樓安全處！」',
           'warning'
         );
       }
@@ -217,7 +217,7 @@ export const BattleMode: React.FC<BattleModeProps> = ({
     setEnemyHp(nextEnemyHp);
     addLog(
       'familiar',
-      `⚔️ 使魔 ${activeFamiliar.name} 躍身施展【裂空斬】，白刃劍氣劈砍對手造成 ${dmg} 點物理傷害！`,
+      `⚔️ 使魔 ${activeFamiliar.name} 躍身施展【迴旋盾斬】，白刃劍氣劈砍對手造成 ${dmg} 點物理傷害！`,
       'damage'
     );
 
@@ -230,7 +230,7 @@ export const BattleMode: React.FC<BattleModeProps> = ({
     }
   };
 
-  // 2. Oliver Spells
+  // 2. Noah spells
   const handleCastSpell = (spellId: string) => {
     if (isEnemyTurn || battleOver) return;
     const spell = INITIAL_SPELLS.find((s) => s.id === spellId);
@@ -248,7 +248,7 @@ export const BattleMode: React.FC<BattleModeProps> = ({
       const healAmount = 35;
       const nextHp = Math.min(playerStats.maxHp, playerStats.hp + healAmount);
       onUpdatePlayerStats({ hp: nextHp });
-      addLog('player', `💖 奧利佛揮舞魔杖詠唱【${spell.name}】，溫暖金光籠罩全場，回復了 ${healAmount} 點 HP！`, 'heal');
+      addLog('player', `💖 諾亞揮舞魔杖詠唱【${spell.name}】，溫暖金光籠罩全場，回復了 ${healAmount} 點 HP！`, 'heal');
       triggerEnemyTurn();
       return;
     }
@@ -257,13 +257,13 @@ export const BattleMode: React.FC<BattleModeProps> = ({
     let dmg = 0;
     if (spell.id === 'fireball') {
       dmg = Math.floor(Math.random() * 15) + 30; // Strong against plant guardian
-      addLog('player', `🔥 奧利佛詠唱【火球術】！熾熱火焰旋渦吞噬了對手，造成 ${dmg} 點火焰克制傷害！`, 'damage');
+      addLog('player', `🔥 諾亞詠唱【火球術】！熾熱火焰旋渦吞噬了對手，造成 ${dmg} 點火焰克制傷害！`, 'damage');
     } else if (spell.id === 'frostbite') {
       dmg = Math.floor(Math.random() * 12) + 24;
-      addLog('player', `❄️ 奧利佛詠唱【冰霜術】！銳利寒冰尖刺貫穿對手，造成 ${dmg} 點急凍傷害！`, 'damage');
+      addLog('player', `❄️ 諾亞詠唱【冰霜術】！銳利寒冰尖刺貫穿對手，造成 ${dmg} 點急凍傷害！`, 'damage');
     } else if (spell.id === 'pulse') {
       dmg = Math.floor(Math.random() * 20) + 45;
-      addLog('player', `🌌 奧利佛引動【星辰脈衝】！璀璨星穹星光轟頂，造成爆裂性 ${dmg} 點光屬性傷害！`, 'damage');
+      addLog('player', `🌌 諾亞引動【星辰脈衝】！璀璨星穹星光轟頂，造成爆裂性 ${dmg} 點光屬性傷害！`, 'damage');
     }
 
     spawnGleams(1.5);
@@ -287,7 +287,7 @@ export const BattleMode: React.FC<BattleModeProps> = ({
     setEnemyHp(nextEnemyHp);
     addLog(
       'player',
-      `🌟 奧利佛與小咪俠引發【奇蹟共鳴·蒼穹星之極限斬】！天地失色，轟出 ${dmg} 點毀滅極限傷害！`,
+      `🌟 諾亞與小盾兵引發【奇蹟共鳴·蒼穹星之極限斬】！天地失色，轟出 ${dmg} 點毀滅極限傷害！`,
       'glint'
     );
 
@@ -305,12 +305,12 @@ export const BattleMode: React.FC<BattleModeProps> = ({
     setIsGuarding(true);
     addLog(
       'player',
-      `🛡️ ${currentUnit === 'familiar' ? activeFamiliar.name : '奧利佛'} 進入【專注格擋】架構，下一擊傷害減少 65%！`
+      `🛡️ ${currentUnit === 'familiar' ? activeFamiliar.name : '諾亞'} 進入【專注格擋】架構，下一擊傷害減少 65%！`
     );
     triggerEnemyTurn();
   };
 
-  // 5. Heart Mending (The signature Ni no Kuni mechanic!)
+  // 5. Color restoring mechanic
   const handleMendHeart = () => {
     if (isEnemyTurn || battleOver) return;
 
@@ -318,7 +318,7 @@ export const BattleMode: React.FC<BattleModeProps> = ({
       sound.playClick();
       addLog(
         'drippy',
-        `⚠️ 小滴：「不行啊小子！${enemyData.name} 的狂暴心靈防壁還太厚！必須把牠的 HP 削弱到 ${enemyData.mendThreshold} 以下才能注入碎片！」`,
+        `⚠️ 滴答：「不行啊小子！${enemyData.name} 的狂暴寒冰防壁還太厚！必須把牠的 HP 削弱到 ${enemyData.mendThreshold} 以下才能注入碎片！」`,
         'warning'
       );
       return;
@@ -329,7 +329,7 @@ export const BattleMode: React.FC<BattleModeProps> = ({
       sound.playClick();
       addLog(
         'drippy',
-        `❌ 心靈之瓶中缺少【${requiredPiece?.name || '對應碎片'}】！無法完成心靈修補！`,
+        `❌ 色彩瓶中缺少【${requiredPiece?.name || '對應碎片'}】！無法完成心靈修補！`,
         'warning'
       );
       return;
@@ -344,7 +344,7 @@ export const BattleMode: React.FC<BattleModeProps> = ({
 
     addLog(
       'player',
-      `✨ 奧利佛高高舉起心靈之瓶，念動賢者真言：「以心之名——【給予心靈（Give Heart）】！」`,
+      `✨ 諾亞高高舉起色彩瓶，念動賢者真言：「以心之名——【點亮色彩（Light Color）】！」`,
       'victory'
     );
     addLog(
@@ -375,7 +375,7 @@ export const BattleMode: React.FC<BattleModeProps> = ({
           <span className="text-xl">⚔️</span>
           <div>
             <h2 className="text-base font-serif font-bold text-[#f2e6cb]">
-              二之國使魔戰鬥模式 (Ni no Kuni Battle Arena)
+              繪本國使魔戰鬥模式 (Storybook Battle Arena)
             </h2>
             <div className="text-xs text-[#8da0af]">
               即時指令 · 使魔切換 · 屬性魔法 · 心靈修補
@@ -448,7 +448,7 @@ export const BattleMode: React.FC<BattleModeProps> = ({
                   <h3 className="font-serif font-bold text-sm text-[#f6de9d] flex items-center gap-2">
                     {currentUnit === 'familiar' ? activeFamiliar.name : playerStats.name}
                     <span className="text-xs text-[#9bb0c1] font-normal">
-                      (目前操作：{currentUnit === 'familiar' ? '使魔' : '奧利佛'})
+                      (目前操作：{currentUnit === 'familiar' ? '使魔' : '諾亞'})
                     </span>
                   </h3>
                   <div className="text-[11px] text-[#869ab0]">
@@ -461,11 +461,11 @@ export const BattleMode: React.FC<BattleModeProps> = ({
               <button
                 onClick={() => {
                   sound.playClick();
-                  setCurrentUnit((prev) => (prev === 'familiar' ? 'oliver' : 'familiar'));
+                  setCurrentUnit((prev) => (prev === 'familiar' ? 'noah' : 'familiar'));
                 }}
                 className="px-2.5 py-1 text-xs font-medium rounded border border-[#d49c3d]/50 bg-[#293c4e] text-[#f6de9d] hover:bg-[#344c62] transition-colors"
               >
-                切換操作 ({currentUnit === 'familiar' ? '換奧利佛' : '換使魔'})
+                切換操作 ({currentUnit === 'familiar' ? '換諾亞' : '換使魔'})
               </button>
             </div>
 
@@ -581,12 +581,12 @@ export const BattleMode: React.FC<BattleModeProps> = ({
                     ? activeFamiliar.image
                     : ASSETS.heroBanner
                 }
-                alt={currentUnit === 'familiar' ? activeFamiliar.name : 'Oliver'}
+                alt={currentUnit === 'familiar' ? activeFamiliar.name : 'Noah'}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-0 inset-x-0 bg-black/60 text-center py-0.5 text-xs text-[#f4eed9] font-serif">
-                {currentUnit === 'familiar' ? activeFamiliar.name : '奧利佛'}
+                {currentUnit === 'familiar' ? activeFamiliar.name : '諾亞'}
               </div>
             </div>
           </div>
@@ -598,7 +598,7 @@ export const BattleMode: React.FC<BattleModeProps> = ({
             </span>
             {enemyHp <= enemyData.mendThreshold && enemyHp > 0 && (
               <span className="mt-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white animate-pulse shadow-md">
-                ✨ 舉起心靈之瓶給予心靈！
+                ✨ 舉起色彩瓶給予心靈！
               </span>
             )}
           </div>
@@ -689,7 +689,7 @@ export const BattleMode: React.FC<BattleModeProps> = ({
             }`}
           >
             <Sparkles className="w-4 h-4" />
-            <span>給予心靈碎片</span>
+            <span>給予色彩光點</span>
           </button>
 
           {/* Secondary Row: Frost, Guard, Pulse, Overdrive */}
@@ -746,12 +746,12 @@ export const BattleMode: React.FC<BattleModeProps> = ({
               ? isMendedVictory
                 ? '心靈修補奇蹟！完美的純潔勝利！'
                 : '勇者降伏！戰鬥勝利！'
-              : '奧利佛體力不支……'}
+              : '諾亞體力不支……'}
           </h3>
           <p className="text-xs text-[#a2b5c6] max-w-md mx-auto mb-5">
             {battleOver === 'victory'
-              ? `${enemyData.name} 感受到了心靈深處的溫暖，消除了暗黑魔導士的陰影。獲得了 ${enemyData.expReward} EXP 與森林古老賢者的敬意！`
-              : '不要灰心，返回微風鎮重整裝備與藥水，再次挑戰吧！'}
+              ? `${enemyData.name} 感受到了心靈深處的溫暖，消除了冰霜女王的陰影。獲得了 ${enemyData.expReward} EXP 與森林古老賢者的敬意！`
+              : '不要灰心，返回海邊小鎮重整裝備與藥水，再次挑戰吧！'}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3">

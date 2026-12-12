@@ -6,7 +6,7 @@ import { Shield, Sparkles, Heart, Award, ChevronRight, Zap } from 'lucide-react'
 
 export const FamiliarSanctuary: React.FC = () => {
   const [familiars, setFamiliars] = useState<Familiar[]>(INITIAL_FAMILIARS);
-  const [selectedFamiliarId, setSelectedFamiliarId] = useState<string>('mitey');
+  const [selectedFamiliarId, setSelectedFamiliarId] = useState<string>('buckle');
   const [treatStock, setTreatStock] = useState<Record<string, number>>({
     choc: 5,
     flan: 4,
@@ -283,7 +283,7 @@ export const FamiliarSanctuary: React.FC = () => {
                   <span>使魔形態蛻變（Metamorphosis）</span>
                 </div>
                 <div className="text-[#c2afd6] text-[11px]">
-                  當親密度達到 100% 且使用【星滴結晶】時，小咪俠將可進化為【狂暴金甲小咪】！
+                  當親密度達到 100% 且使用【星露結晶】時，小盾兵將可進化為【鐵殼小盾】！
                 </div>
               </div>
               <span className="text-xs px-2.5 py-1 rounded bg-[#3c244f] border border-[#78469e] text-[#f5daff] shrink-0 font-medium">

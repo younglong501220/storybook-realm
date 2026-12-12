@@ -28,10 +28,10 @@ export const GrimoireMode: React.FC = () => {
           </div>
           <div>
             <h1 className="text-xl font-serif font-bold text-[#f5dfa3] flex items-center gap-2">
-              《魔法大典》（The Wizard's Companion）
+              《魔法大典》（The Storybook Grimoire）
             </h1>
             <p className="text-xs text-[#9bb0c1]">
-              二之國古賢者流傳千百年的神聖魔導典籍 · 記載禁忌咒文、使魔譜系與心靈真理
+              繪本國賢者流傳千百年的魔導典籍 · 記載咒文、使魔譜系與色彩的秘密
             </p>
           </div>
         </div>
@@ -69,7 +69,7 @@ export const GrimoireMode: React.FC = () => {
 
             <div className="rounded-xl overflow-hidden border border-[#3b4b5a] relative aspect-[4/3] bg-[#22313d] mb-4">
               <img
-                src={ASSETS.wizardsCompanionBook}
+                src={ASSETS.spellbook}
                 alt="魔法大典古老書頁"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"

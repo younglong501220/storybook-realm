@@ -26,12 +26,12 @@ export const StoryMode: React.FC<StoryModeProps> = ({
   const [customInput, setCustomInput] = useState('');
   const [inventory, setInventory] = useState<string[]>([
     '《魔法大典》殘頁',
-    '小滴的眼淚',
-    '心靈之瓶（空）',
+    '閣樓的懷錶',
+    '色彩瓶（空）',
     '古舊的魔杖',
   ]);
   const [adventureLog, setAdventureLog] = useState<string[]>([
-    '微風鎮的午後，母親的布偶甦醒化身為妖精小滴。',
+    '閣樓的午後，外婆的懷錶滴答響起，守時精靈滴答醒了過來。',
   ]);
   const [customDialogueResponse, setCustomDialogueResponse] = useState<string | null>(null);
 
@@ -81,21 +81,21 @@ export const StoryMode: React.FC<StoryModeProps> = ({
     const input = customInput.trim();
     setCustomInput('');
 
-    // Intelligent responses from Drippy / Oliver based on player input
-    if (input.includes('出發') || input.includes('走') || input.includes('二之國') || input.includes('門') || input.includes('1')) {
-      setCustomDialogueResponse('小滴：「沒錯小子！這才是魔法師的氣魄！快翻開《魔法大典》，我們念咒出發啦！」');
+    // Responses from Tick / Noah based on player input
+    if (input.includes('出發') || input.includes('走') || input.includes('繪本國') || input.includes('門') || input.includes('1')) {
+      setCustomDialogueResponse('滴答：「沒錯小子！這才是魔法師的氣魄！快翻開《魔法大典》，我們念咒出發啦！」');
       setCurrentNodeId('learn_gateway_node');
-    } else if (input.includes('媽媽') || input.includes('母親') || input.includes('遺物') || input.includes('找') || input.includes('3')) {
-      setCustomDialogueResponse('小滴：「翻翻看抽屜！肯定能找到有用的東西，說不定還有心靈之瓶呢！」');
+    } else if (input.includes('外婆') || input.includes('外婆') || input.includes('遺物') || input.includes('找') || input.includes('3')) {
+      setCustomDialogueResponse('滴答：「翻翻看抽屜！肯定能找到有用的東西，說不定還有色彩瓶呢！」');
       setCurrentNodeId('search_room_node');
     } else if (input.includes('誰') || input.includes('靈魂') || input.includes('什麼地方') || input.includes('為什麼') || input.includes('2')) {
-      setCustomDialogueResponse('小滴：「看你一臉懵懂的樣子，我就好好跟你說說二之國和雙生子的秘密吧！」');
+      setCustomDialogueResponse('滴答：「看你一臉懵懂的樣子，我就好好跟你說說繪本國和褪色者的秘密吧！」');
       setCurrentNodeId('ask_drippy_node');
     } else if (input.includes('火') || input.includes('魔法') || input.includes('杖')) {
       sound.playSpellCast();
-      setCustomDialogueResponse(`奧利佛揮舞魔杖：「${input}！」魔杖尖端迸發出陣陣溫暖的光星。小滴驚訝地喊：「小子，你的魔力資質果然非同凡響！」`);
+      setCustomDialogueResponse(`諾亞揮舞魔杖：「${input}！」魔杖尖端迸發出陣陣溫暖的光星。滴答驚訝地喊：「小子，你的魔力資質果然非同凡響！」`);
     } else {
-      setCustomDialogueResponse(`小滴眨了眨燈籠眼睛：「『${input}』？哈哈！真有你的風格！不過別磨蹭啦，跟著小滴大爺準沒錯！」`);
+      setCustomDialogueResponse(`滴答眨了眨圓圓的眼睛：「『${input}』？哈哈！真有你的風格！不過別磨蹭啦，跟著滴答大爺準沒錯！」`);
     }
   };
 
@@ -107,7 +107,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
         <div className="h-56 sm:h-72 w-full relative overflow-hidden bg-[#243340]">
           <img
             src={ASSETS.heroBanner}
-            alt="二之國奧利佛與妖精小滴"
+            alt="諾亞與懷錶精靈滴答"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-center"
             onError={(e) => {
@@ -127,7 +127,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
                 <span>{currentNode.chapter}</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#faf0d7] drop-shadow-md">
-                二之國：命運的交織與純潔的心靈
+                繪本國：閣樓裡的奇幻旅程
               </h1>
             </div>
 
@@ -150,7 +150,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
                 className="px-3.5 py-1.5 text-xs font-medium text-emerald-200 bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-500/40 rounded-lg transition-colors flex items-center gap-1.5"
               >
                 <Heart className="w-3.5 h-3.5 text-emerald-400" />
-                <span>心靈之瓶</span>
+                <span>色彩瓶</span>
               </button>
             </div>
           </div>
@@ -163,7 +163,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
             <div className="flex items-center justify-between">
               <span className="font-semibold text-sm text-[#f5dfa3] flex items-center gap-1.5">
                 <Wand2 className="w-4 h-4 text-[#d49c3d]" />
-                主角：{playerStats.name} (Oliver)
+                主角：{playerStats.name} (Noah)
               </span>
               <span className="text-[#a4b5c4]">LV {playerStats.level}</span>
             </div>
@@ -195,7 +195,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
             <div className="flex items-center justify-between">
               <span className="font-semibold text-sm text-[#b7e4c7] flex items-center gap-1.5">
                 <Shield className="w-4 h-4 text-[#52b788]" />
-                首要使魔：小咪俠 (Mitey)
+                首要使魔：小盾兵 (Buckle)
               </span>
               <span className="text-[#a4b5c4]">LV 3 戰士型</span>
             </div>
@@ -206,18 +206,18 @@ export const StoryMode: React.FC<StoryModeProps> = ({
               <span className="mx-1.5 text-[#4a5f70]">·</span>
               <span>物防 14</span>
               <span className="mx-1.5 text-[#4a5f70]">·</span>
-              <span className="text-[#f4a261]">特技: 裂空斬</span>
+              <span className="text-[#f4a261]">特技: 迴旋盾斬</span>
             </div>
           </div>
 
           {/* Partner & Items */}
           <div className="space-y-1 border-t md:border-t-0 md:border-l border-[#2e3e4e] md:pl-4">
             <div className="font-semibold text-sm text-[#f4a261] flex items-center gap-1.5">
-              <span>🏮</span>
-              夥伴：大妖精小滴（碎碎念引路中）
+              <span>⏱️</span>
+              夥伴：守時精靈滴答（碎碎念引路中）
             </div>
             <div className="text-[11px] text-[#97a9b8] truncate">
-              隨身裝備：古舊魔杖、純潔之心靈、魔法大典
+              隨身裝備：古舊魔杖、外婆的手帕、魔法大典
             </div>
           </div>
         </div>
@@ -240,15 +240,15 @@ export const StoryMode: React.FC<StoryModeProps> = ({
           ))}
         </div>
 
-        {/* Drippy Voice Box */}
+        {/* Tick voice box */}
         {currentNode.drippyQuote && (
           <div className="my-5 p-4 bg-[#f2e7cb] border-l-4 border-[#d49c3d] rounded-r-lg flex items-start gap-3.5">
             <div className="w-11 h-11 rounded-full bg-[#f8de7e] border border-[#d49c3d] flex-shrink-0 flex items-center justify-center text-xl shadow-sm">
-              🏮
+              ⏱️
             </div>
             <div>
               <div className="text-xs font-bold text-[#8a5d20] mb-0.5">
-                大妖精小滴（提燈搖晃）：
+                守時精靈滴答（懷錶滴答響）：
               </div>
               <p className="text-sm font-medium text-[#442c15] leading-snug">
                 {currentNode.drippyQuote}
@@ -291,14 +291,14 @@ export const StoryMode: React.FC<StoryModeProps> = ({
           <div className="mt-5 pt-4 border-t border-[#dfceb6]">
             <form onSubmit={handleCustomActionSubmit} className="space-y-2">
               <label className="block text-xs font-semibold text-[#6d4c41]">
-                【自訂自由行動】輸入你想對小滴說的話，或想在場景中執行的任何動作：
+                【自訂自由行動】輸入你想對滴答說的話，或想在場景中執行的任何動作：
               </label>
               <div className="flex gap-2">
                 <input
                   type="text"
                   value={customInput}
                   onChange={(e) => setCustomInput(e.target.value)}
-                  placeholder="例：緊握魔杖對著窗外揮動 / 問小滴二之國有什麼好吃的 / 抱起小咪俠..."
+                  placeholder="例：緊握魔杖對著窗外揮動 / 問滴答繪本國有什麼好吃的 / 抱起小盾兵..."
                   className="flex-1 px-3.5 py-2 rounded-lg bg-white border border-[#c4ae8f] text-sm text-[#3e2723] focus:outline-none focus:ring-2 focus:ring-[#c8963e]"
                 />
                 <button

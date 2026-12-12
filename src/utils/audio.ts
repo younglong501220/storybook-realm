@@ -1,4 +1,4 @@
-// Web Audio API Sound Synthesizer for Ni no Kuni Adventure & Battles
+// Web Audio API sound synthesizer for the storybook adventure & battles
 
 class SoundManager {
   private ctx: AudioContext | null = null;
@@ -207,7 +207,7 @@ class SoundManager {
     });
   }
 
-  // Gentle Ghibli-inspired fantasy BGM arpeggio loop
+  // Gentle fantasy BGM arpeggio loop
   public toggleBgm(): boolean {
     if (this.bgmPlaying) {
       this.stopBgm();
