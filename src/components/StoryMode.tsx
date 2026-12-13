@@ -105,7 +105,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
       {/* Hero Visual Banner & Status HUD */}
       <div className="relative rounded-2xl overflow-hidden border border-[#52442e]/60 bg-[#16212b] shadow-xl">
         {/* Banner Image */}
-        <div className="h-56 sm:h-72 w-full relative overflow-hidden bg-[#243340]">
+        <div className="h-36 sm:h-72 w-full relative overflow-hidden bg-[#243340]">
           <img
             src={ASSETS.heroBanner}
             alt="諾亞與懷錶精靈滴答"
@@ -119,7 +119,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
           <div className="absolute inset-0 bg-gradient-to-t from-[#16212b] via-[#16212b]/60 to-transparent" />
 
           {/* Banner Overlaid Title & Meta */}
-          <div className="absolute bottom-4 left-6 right-6 flex flex-wrap items-end justify-between gap-4">
+          <div className="absolute bottom-3 sm:bottom-4 left-4 sm:left-6 right-4 sm:right-6 flex flex-wrap items-end justify-between gap-2 sm:gap-4">
             <div>
               <div className="flex items-center gap-2 text-xs text-[#eed392] mb-1">
                 <Compass className="w-3.5 h-3.5" />
@@ -158,7 +158,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
         </div>
 
         {/* Character Status HUD (Authentic RPG Status Box) */}
-        <div className="bg-[#121b22] px-6 py-4 border-t border-[#3b4b59]/60 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div className="bg-[#121b22] px-4 sm:px-6 py-3 sm:py-4 border-t border-[#3b4b59]/60 grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-4 text-xs">
           {/* Player unit info */}
           <div className="space-y-1">
             <div className="flex items-center justify-between">
@@ -225,7 +225,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
       </div>
 
       {/* Main Story Narrative Box (Warm Parchment Aesthetic) */}
-      <div className="bg-[#fbf7ea] text-[#342416] rounded-xl p-6 sm:p-8 border-4 border-[#c8963e]/70 shadow-2xl relative">
+      <div className="bg-[#fbf7ea] text-[#342416] rounded-xl p-4 sm:p-8 border-4 border-[#c8963e]/70 shadow-2xl relative">
         {/* Storybook Corner Decorations */}
         <div className="absolute top-2 left-2 text-[#c8963e] text-xs pointer-events-none">❖</div>
         <div className="absolute top-2 right-2 text-[#c8963e] text-xs pointer-events-none">❖</div>
