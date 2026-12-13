@@ -4,6 +4,7 @@ import { STORY_NODES } from '../data/storyData';
 import { sound } from '../utils/audio';
 import { ASSETS } from '../assets';
 import { Sparkles, Compass, Send, BookOpen, Wand2, Shield, Heart } from 'lucide-react';
+import { usePersistentState } from '../usePersistentState';
 
 interface StoryModeProps {
   playerStats: PlayerStats;
@@ -22,15 +23,15 @@ export const StoryMode: React.FC<StoryModeProps> = ({
   onOpenGrimoire,
   onOpenHeartBottle,
 }) => {
-  const [currentNodeId, setCurrentNodeId] = useState<string>('prologue_start');
+  const [currentNodeId, setCurrentNodeId] = usePersistentState<string>('storybook-realm-save-v1:currentNodeId', 'prologue_start');
   const [customInput, setCustomInput] = useState('');
-  const [inventory, setInventory] = useState<string[]>([
+  const [inventory, setInventory] = usePersistentState<string[]>('storybook-realm-save-v1:inventory', [
     '《魔法大典》殘頁',
     '閣樓的懷錶',
     '色彩瓶（空）',
     '古舊的魔杖',
   ]);
-  const [adventureLog, setAdventureLog] = useState<string[]>([
+  const [adventureLog, setAdventureLog] = usePersistentState<string[]>('storybook-realm-save-v1:adventureLog', [
     '閣樓的午後，外婆的懷錶滴答響起，守時精靈滴答醒了過來。',
   ]);
   const [customDialogueResponse, setCustomDialogueResponse] = useState<string | null>(null);

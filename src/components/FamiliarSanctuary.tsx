@@ -3,11 +3,12 @@ import { Familiar } from '../types/game';
 import { INITIAL_FAMILIARS, FAMILIAR_TREATS } from '../data/battleData';
 import { sound } from '../utils/audio';
 import { Shield, Sparkles, Heart, Award, ChevronRight, Zap } from 'lucide-react';
+import { usePersistentState } from '../usePersistentState';
 
 export const FamiliarSanctuary: React.FC = () => {
-  const [familiars, setFamiliars] = useState<Familiar[]>(INITIAL_FAMILIARS);
-  const [selectedFamiliarId, setSelectedFamiliarId] = useState<string>('buckle');
-  const [treatStock, setTreatStock] = useState<Record<string, number>>({
+  const [familiars, setFamiliars] = usePersistentState<Familiar[]>('storybook-realm-save-v1:familiars', INITIAL_FAMILIARS);
+  const [selectedFamiliarId, setSelectedFamiliarId] = usePersistentState<string>('storybook-realm-save-v1:selectedFamiliarId', 'buckle');
+  const [treatStock, setTreatStock] = usePersistentState<Record<string, number>>('storybook-realm-save-v1:treatStock', {
     choc: 5,
     flan: 4,
     cake: 4,

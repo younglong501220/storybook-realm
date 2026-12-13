@@ -13,13 +13,14 @@ import { GrimoireMode } from './components/GrimoireMode';
 import { FamiliarSanctuary } from './components/FamiliarSanctuary';
 import { HeartBottleModal } from './components/HeartBottleModal';
 import { sound } from './utils/audio';
+import { usePersistentState, clearSavesWithPrefix } from './usePersistentState';
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState<GameTab>('story');
   const [isHeartBottleOpen, setIsHeartBottleOpen] = useState(false);
   const [activeBattleBossId, setActiveBattleBossId] = useState<string>('forest_guardian');
 
-  const [playerStats, setPlayerStats] = useState<PlayerStats>({
+  const [playerStats, setPlayerStats] = usePersistentState<PlayerStats>('storybook-realm-save-v1:playerStats', {
     name: '諾亞',
     title: '見習魔法師',
     level: 1,
@@ -33,7 +34,7 @@ export default function App() {
     equippedFamiliarId: 'buckle',
   });
 
-  const [heartPieces, setHeartPieces] = useState<Record<string, HeartPiece>>(INITIAL_HEARTS);
+  const [heartPieces, setHeartPieces] = usePersistentState<Record<string, HeartPiece>>('storybook-realm-save-v1:heartPieces', INITIAL_HEARTS);
 
   const handleUpdatePlayerStats = (stats: Partial<PlayerStats>) => {
     setPlayerStats((prev) => ({
@@ -81,22 +82,12 @@ export default function App() {
   };
 
   const handleResetGame = () => {
-    setPlayerStats({
-      name: '諾亞',
-      title: '見習魔法師',
-      level: 1,
-      hp: 60,
-      maxHp: 60,
-      mp: 35,
-      maxMp: 35,
-      exp: 0,
-      nextExp: 100,
-      wand: '老舊的魔杖',
-      equippedFamiliarId: 'buckle',
-    });
-    setHeartPieces(INITIAL_HEARTS);
-    setCurrentTab('story');
+    if (!window.confirm('確定要重新開始嗎？目前的故事進度與數值都會清除。')) return;
+    // 清除這個遊戲的所有存檔後重新載入，故事、使魔與數值都回到最初
+    clearSavesWithPrefix('storybook-realm-save-v1:');
+    window.location.reload();
   };
+
 
   // Count total heart pieces collected
   const totalHeartsCount = Object.values(heartPieces).reduce((acc, h) => acc + h.count, 0);
